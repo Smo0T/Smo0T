@@ -1,15 +1,17 @@
 name: generate snake
 on:
   schedule:
-    - cron: "0 6 * * *"   # каждый день в 6:00 UTC
+    - cron: "0 6 * * *"
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: Platane/snk/svg-only@v3
         with:
-          github_user_name: yourname
+          github_user_name: ${{ github.Smo0T }}
           outputs: dist/github-contribution-grid-snake.svg?palette=github-dark
       - uses: crazy-max/ghaction-github-pages@v4
         with:
