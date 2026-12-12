@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ваше Имя — Full-Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a12;
+    --accent:#ff6b3d;
+    --accent2:#ff2e63;
+    --cyan:#4dd6ff;
+    --text:#e8e6f0;
+    --muted:#9a98b0;
+    --card:#12121d;
+    --font:'Sora','Segoe UI',system-ui,sans-serif;
+    --mono:'JetBrains Mono','Consolas',monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:4.5rem}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--accent);color:#0a0a12}
+  ::-webkit-scrollbar{width:10px}
+  ::-webkit-scrollbar-track{background:var(--bg)}
+  ::-webkit-scrollbar-thumb{background:#2a2a40;border-radius:8px}
+  ::-webkit-scrollbar-thumb:hover{background:var(--accent)}
+
+  /* ---------- НАВИГАЦИЯ ---------- */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:.9rem 8vw;
+    background:rgba(10,10,18,.55);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  nav .logo{
+    font-family:var(--mono);font-weight:600;font-size:1rem;
+    color:var(--text);text-decoration:none;
+  }
+  nav .logo b{color:var(--accent)}
+  nav ul{display:flex;gap:1.8rem;list-style:none}
+  nav a{
+    color:var(--muted);text-decoration:none;font-size:.9rem;transition:.25s;
+  }
+  nav a:hover{color:var(--accent)}
+  @media(max-width:640px){nav ul{display:none}}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .grid-bg{
+    position:absolute;inset:0;
+    background-image:
+      linear-gradient(rgba(255,107,61,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,107,61,.05) 1px,transparent 1px);
+    background-size:60px 60px;
+    animation:gridMove 12s linear infinite;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+    mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+  }
+  @keyframes gridMove{to{background-position:0 60px,60px 0}}
+  #sparks{position:absolute;inset:0;pointer-events:none}
+
+  .hero-inner{
+    position:relative;z-index:2;
+    display:flex;align-items:center;
+    gap:6vw;padding:7rem 8vw 4rem;
+    flex-wrap:wrap;justify-content:center;
+  }
+
+  .hero-text h1{
+    font-size:clamp(2.2rem,5vw,4rem);
+    font-weight:800;line-height:1.12;letter-spacing:-.02em;
+  }
+  .hero-text h1 .glitch{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .typing{
+    margin-top:1rem;
+    font-size:clamp(1rem,2vw,1.3rem);
+    color:var(--muted);min-height:1.8em;
+    font-family:var(--mono);
+  }
+  .typing .caret{color:var(--cyan);animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  .hero-buttons{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap}
+  .btn{
+    padding:.85rem 2rem;border-radius:999px;
+    text-decoration:none;font-weight:600;font-size:.95rem;
+    transition:.25s;border:1px solid var(--accent);
+    display:inline-block;
+  }
+  .btn-solid{background:var(--accent);color:#0a0a12}
+  .btn-solid:hover{box-shadow:0 0 35px rgba(255,107,61,.6);transform:translateY(-2px)}
+  .btn-ghost{color:var(--accent)}
+  .btn-ghost:hover{background:rgba(255,107,61,.12);transform:translateY(-2px)}
+
+  /* ---------- РОБО-ДЕВУШКА ---------- */
+  .robot-wrap{
+    position:relative;
+    width:min(340px,72vw);
+    filter:drop-shadow(0 0 40px rgba(255,46,99,.3));
+  }
+  /* свечение за персонажем */
+  .robot-wrap::before{
+    content:"";position:absolute;inset:-18%;
+    background:radial-gradient(circle at 50% 45%,rgba(255,46,99,.16),transparent 60%);
+    z-index:-1;
+  }
+  .robot-wrap svg{width:100%;height:auto;display:block}
+
+  /* волосы: покачивание — ключевая правка */
+  .strand{
+    transform-box:fill-box;
+    transform-origin:50% 85%;
+    animation:hairSway ease-in-out infinite alternate;
+  }
+  .strand:nth-of-type(1){animation-duration:4.2s;transform-origin:20% 85%}
+  .strand:nth-of-type(2){animation-duration:4.8s;animation-delay:-.9s;transform-origin:80% 85%}
+  .strand:nth-of-type(3){animation-duration:3.6s;animation-delay:-1.6s;transform-origin:35% 90%}
+  .strand:nth-of-type(4){animation-duration:5.1s;animation-delay:-2.2s;transform-origin:65% 90%}
+  @keyframes hairSway{
+    from{transform:rotate(-3.5deg) scaleY(1)}
+    to{transform:rotate(4deg) scaleY(1.06)}
+  }
+  /* пряди тлеют по очереди */
+  .strand{animation-name:hairSway}
+  .flicker{animation:flicker 2.8s ease-in-out infinite}
+  .flicker:nth-of-type(2){animation-delay:1s}
+  .flicker:nth-of-type(3){animation-delay:1.8s}
+  .flicker:nth-of-type(4){animation-delay:.6s}
+  @keyframes flicker{
+    0%,100%{filter:drop-shadow(0 0 6px rgba(255,107,61,.7))}
+    50%{filter:drop-shadow(0 0 18px rgba(255,46,99,.95))}
+  }
+
+  .eye{
+    transform-box:fill-box;transform-origin:center;
+    animation:blinkEye 4.5s infinite;
+  }
+  .eye:nth-of-type(2){animation-delay:.08s}
+  @keyframes blinkEye{
+    0%,92%,100%{transform:scaleY(1)}
+    95%{transform:scaleY(.1)}
+  }
+
+  .robot-body{animation:breathe 4.5s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+  /* сканирующая полоса на лице */
+  .scan{
+    animation:scan 3.5s ease-in-out infinite;
+    opacity:.5;
+  }
+  @keyframes scan{
+    0%{transform:translateY(0)}
+    50%{transform:translateY(95px)}
+    100%{transform:translateY(0)}
+  }
+
+  /* ---------- СЕКЦИИ ---------- */
+  section{padding:6.5rem 8vw;max-width:1200px;margin:0 auto}
+  .section-title{
+    font-size:clamp(1.8rem,3.5vw,2.5rem);
+    margin-bottom:3rem;position:relative;display:inline-block;
+    letter-spacing:-.01em;
+  }
+  .section-title::before{
+    content:attr(data-num);
+    font-family:var(--mono);font-size:.9rem;
+    color:var(--accent);vertical-align:super;margin-right:.4rem;
+  }
+  .section-title::after{
+    content:"";position:absolute;left:0;bottom:-12px;
+    width:60%;height:3px;border-radius:2px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2),transparent);
+  }
+
+  .reveal{
+    opacity:0;transform:translateY(40px);
+    transition:opacity .8s ease,transform .8s ease;
+  }
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* карточки проектов */
+  .projects-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+    gap:1.6rem;
+  }
+  .project-card{
+    background:linear-gradient(160deg,#161624,var(--card));
+    border:1px solid rgba(255,255,255,.07);
+    border-radius:16px;
+    padding:1.7rem;position:relative;overflow:hidden;
+    transition:transform .35s ease,border-color .35s,box-shadow .35s;
+  }
+  .project-card::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    transform:scaleX(0);transform-origin:left;transition:.4s;
+  }
+  .project-card:hover{
+    transform:translateY(-6px);
+    border-color:rgba(255,107,61,.45);
+    box-shadow:0 18px 40px rgba(0,0,0,.45);
+  }
+  .project-card:hover::before{transform:scaleX(1)}
+  .project-card .num{
+    font-size:.8rem;color:var(--muted);font-family:var(--mono);
+  }
+  .project-card h3{margin:.5rem 0 .8rem;font-size:1.2rem}
+  .project-card p{color:var(--muted);font-size:.93rem;line-height:1.6}
+  .tags{margin-top:1.2rem;display:flex;gap:.5rem;flex-wrap:wrap}
+  .tag{
+    font-size:.74rem;padding:.28rem .75rem;border-radius:20px;
+    border:1px solid rgba(77,214,255,.35);color:var(--cyan);
+    font-family:var(--mono);
+  }
+  .project-card .link{
+    display:inline-block;margin-top:1.2rem;color:var(--accent);
+    text-decoration:none;font-weight:600;font-size:.9rem;
+    transition:.2s;
+  }
+  .project-card .link:hover{color:var(--accent2);letter-spacing:.03em}
+
+  /* о себе */
+  .about p{max-width:700px;color:var(--muted);line-height:1.85;font-size:1.05rem}
+  .skills{margin-top:2rem;display:flex;gap:.6rem;flex-wrap:wrap}
+
+  /* контакты — крупные плашки */
+  .contact-links{display:flex;gap:1rem;flex-wrap:wrap}
+  .contact-card{
+    display:flex;align-items:center;gap:.7rem;
+    padding:1rem 1.6rem;border-radius:14px;
+    background:var(--card);border:1px solid rgba(255,255,255,.08);
+    color:var(--text);text-decoration:none;transition:.3s;
+  }
+  .contact-card:hover{
+    border-color:var(--accent);transform:translateY(-3px);
+    box-shadow:0 10px 30px rgba(255,107,61,.15);
+  }
+  .contact-card span{color:var(--accent);font-size:1.1rem}
+
+  footer{
+    text-align:center;padding:2.2rem;color:var(--muted);
+    font-size:.85rem;border-top:1px solid rgba(255,255,255,.06);
+    font-family:var(--mono);
+  }
+
+  .scroll-hint{
+    position:absolute;bottom:2rem;left:50%;
+    color:var(--muted);font-size:.8rem;z-index:2;
+    font-family:var(--mono);letter-spacing:.05em;
+    animation:hintFloat 2.2s ease-in-out infinite;
+  }
+  @keyframes hintFloat{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+
+  @media(max-width:640px){
+    section{padding:4.5rem 6vw}
+    .hero-inner{padding-top:6.5rem;flex-direction:column-reverse;text-align:center}
+    .hero-buttons{justify-content:center}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#"><b>&lt;</b>yourname<b>/&gt;</b></a>
+  <ul>
+    <li><a href="#projects">Проекты</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#contact">Контакты</a></li>
+  </ul>
+</nav>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="grid-bg"></div>
+  <canvas id="sparks"></canvas>
+
+  <div class="hero-inner">
+    <div class="robot-wrap">
+      <svg viewBox="0 0 300 360" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hairGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ff2e63"/>
+            <stop offset="45%" stop-color="#ff6b3d"/>
+            <stop offset="100%" stop-color="#ffd166"/>
+          </linearGradient>
+          <radialGradient id="faceGlow" cx="50%" cy="45%" r="60%">
+            <stop offset="0%" stop-color="#1c2a4a"/>
+            <stop offset="100%" stop-color="#0d1226"/>
+          </radialGradient>
+          <clipPath id="faceClip">
+            <ellipse cx="150" cy="152" rx="46" ry="54"/>
+          </clipPath>
+        </defs>
+
+        <!-- волосы (горит и шевелится) -->
+        <g class="hair">
+          <path class="strand flicker" fill="url(#hairGrad)" opacity=".9"
+            d="M150 60 C 80 60 60 130 65 210 C 68 260 55 300 40 340 L 75 340 C 85 300 90 250 95 215 C 100 160 110 100 150 95 Z"/>
+          <path class="strand flicker" fill="url(#hairGrad)" opacity=".85"
+            d="M150 60 C 220 60 240 130 235 210 C 232 260 245 300 260 340 L 225 340 C 215 300 210 250 205 215 C 200 160 190 100 150 95 Z"/>
+          <path class="strand flicker" fill="url(#hairGrad)" opacity=".7"
+            d="M150 65 C 100 65 85 120 90 185 L 105 185 C 102 130 112 90 150 88 Z"/>
+          <path class="strand flicker" fill="url(#hairGrad)" opacity=".7"
+            d="M150 65 C 200 65 215 120 210 185 L 195 185 C 198 130 188 90 150 88 Z"/>
+        </g>
+
+        <g class="robot-body">
+          <rect x="140" y="195" width="20" height="25" rx="6" fill="#1a1f35"/>
+          <path d="M85 250 Q150 225 215 250 L225 360 L75 360 Z" fill="#151a2e" stroke="#2a3358" stroke-width="2"/>
+          <path d="M105 265 L120 340 M195 265 L180 340" stroke="#ff6b3d" stroke-width="2" opacity=".6" fill="none"/>
+          <circle cx="150" cy="290" r="12" fill="none" stroke="#4dd6ff" stroke-width="2" opacity=".8">
+            <animate attributeName="opacity" values=".3;.9;.3" dur="3s" repeatCount="indefinite"/>
+          </circle>
+
+          <ellipse cx="150" cy="150" rx="62" ry="70" fill="url(#faceGlow)" stroke="#2a3358" stroke-width="2"/>
+          <ellipse cx="150" cy="152" rx="46" ry="54" fill="#0b0f1f"/>
+
+          <!-- глаза -->
+          <g class="eye">
+            <ellipse cx="130" cy="145" rx="9" ry="12" fill="#4dd6ff">
+              <animate attributeName="fill" values="#4dd6ff;#ff6b3d;#4dd6ff" dur="6s" repeatCount="indefinite"/>
+            </ellipse>
+          </g>
+          <g class="eye">
+            <ellipse cx="170" cy="145" rx="9" ry="12" fill="#4dd6ff">
+              <animate attributeName="fill" values="#4dd6ff;#ff6b3d;#4dd6ff" dur="6s" repeatCount="indefinite"/>
+            </ellipse>
+          </g>
+
+          <!-- сканирующая полоса, обрезанная по овалу лица -->
+          <rect class="scan" x="104" y="100" width="92" height="7"
+                fill="rgba(77,214,255,.22)" clip-path="url(#faceClip)"/>
+
+          <path d="M138 172 Q150 180 162 172" stroke="#4dd6ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+
+          <rect x="80" y="130" width="16" height="34" rx="7" fill="#1a1f35" stroke="#ff6b3d" stroke-width="1.5"/>
+          <rect x="204" y="130" width="16" height="34" rx="7" fill="#1a1f35" stroke="#ff6b3d" stroke-width="1.5"/>
+
+          <line x1="150" y1="80" x2="150" y2="58" stroke="#2a3358" stroke-width="3"/>
+          <circle cx="150" cy="54" r="6" fill="#ff2e63">
+            <animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/>
+          </circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero-text">
+      <h1>Привет, я <span class="glitch">Ваше Имя</span><br>Full-Stack разработчик</h1>
+      <div class="typing" id="typing"></div>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-solid">Мои проекты</a>
+        <a href="#contact" class="btn btn-ghost">Связаться</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">↓ листай вниз</div>
+</header>
+
+<!-- ================= ПРОЕКТЫ ================= -->
+<section id="projects">
+  <h2 class="section-title" data-num="01">Проекты</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <span class="num">01</span>
+      <h3>Название проекта</h3>
+      <p>Короткое описание: какую задачу решает проект, что интересного в реализации. 2–3 предложения максимум.</p>
+      <div class="tags">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span>
+      </div>
+      <a class="link" href="#">Демо →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="num">02</span>
+      <h3>Название проекта</h3>
+      <p>Короткое описание: какую задачу решает проект, что интересного в реализации. 2–3 предложения максимум.</p>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">FastAPI</span>
+      </div>
+      <a class="link" href="#">GitHub →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="num">03</span>
+      <h3>Название проекта</h3>
+      <p>Короткое описание: какую задачу решает проект, что интересного в реализации. 2–3 предложения максимум.</p>
+      <div class="tags">
+        <span class="tag">Vue</span><span class="tag">Docker</span>
+      </div>
+      <a class="link" href="#">Демо →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="num">04</span>
+      <h3>Название проекта</h3>
+      <p>Короткое описание: какую задачу решает проект, что интересного в реализации. 2–3 предложения максимум.</p>
+      <div class="tags">
+        <span class="tag">Telegram Bot</span><span class="tag">API</span>
+      </div>
+      <a class="link" href="#">GitHub →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="num">05</span>
+      <h3>Название проекта</h3>
+      <p>Короткое описание: какую задачу решает проект, что интересного в реализации. 2–3 предложения максимум.</p>
+      <div class="tags">
+        <span class="tag">Go</span><span class="tag">gRPC</span>
+      </div>
+      <a class="link" href="#">Демо →</a>
+    </div>
+
+    <div class="project-card reveal">
+      <span class="num">06</span>
+      <h3>Название проекта</h3>
+      <p>Короткое описание: какую задачу решает проект, что интересного в реализации. 2–3 предложения максимум.</p>
+      <div class="tags">
+        <span class="tag">ML</span><span class="tag">PyTorch</span>
+      </div>
+      <a class="link" href="#">GitHub →</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- ================= О СЕБЕ ================= -->
+<section id="about" class="about">
+  <h2 class="section-title" data-num="02">Обо мне</h2>
+  <div class="reveal">
+    <p>Пара абзацев о тебе: чем занимаешься, что тебе интересно в разработке, над чем работаешь сейчас. Пиши живо — здесь читают перед тем, как написать тебе.</p>
+    <div class="skills">
+      <span class="tag">JavaScript</span>
+      <span class="tag">TypeScript</span>
+      <span class="tag">React</span>
+      <span class="tag">Python</span>
+      <span class="tag">SQL</span>
+      <span class="tag">Git</span>
+      <span class="tag">Docker</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= КОНТАКТЫ ================= -->
+<section id="contact" class="contact">
+  <h2 class="section-title" data-num="03">Контакты</h2>
+  <div class="reveal contact-links">
+    <a class="contact-card" href="mailto:you@example.com"><span>✉</span> you@example.com</a>
+    <a class="contact-card" href="https://github.com/yourname" target="_blank"><span>⌥</span> GitHub</a>
+    <a class="contact-card" href="https://t.me/yourname" target="_blank"><span>➤</span> Telegram</a>
+  </div>
+</section>
+
+<footer>© 2026 Ваше Имя. Сделано с 🔥 и кодом.</footer>
+
+<script>
+/* ---- печатающийся текст ---- */
+const phrases = [
+  "> пишу веб-приложения",
+  "> люблю чистый код и красивые интерфейсы",
+  "> открыт к интересным проектам"
+];
+const typingEl = document.getElementById('typing');
+let pi = 0, ci = 0, deleting = false;
+function type(){
+  const full = phrases[pi];
+  ci += deleting ? -1 : 1;
+  typingEl.innerHTML = full.slice(0, ci) + '<span class="caret">▍</span>';
+  if(!deleting && ci === full.length){ deleting = true; setTimeout(type, 1800); return; }
+  if(deleting && ci === 0){ deleting = false; pi = (pi + 1) % phrases.length; }
+  setTimeout(type, deleting ? 28 : 55);
+}
+type();
+
+/* ---- появление карточек при скролле (каскадом) ---- */
+const observer = new IntersectionObserver((entries, obs) => {
+  let delay = 0;
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      setTimeout(() => e.target.classList.add('visible'), delay);
+      delay += 120;
+      obs.unobserve(e.target);
+    }
+  });
+}, {threshold:.15});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ---- искры от волос (частицы) ---- */
+const canvas = document.getElementById('sparks');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = canvas.parentElement.offsetHeight; }
+resize(); addEventListener('resize', resize);
+
+const sparks = [];
+const SPARK_COUNT = 90;
+
+function spawnSpark(){
+  const wrap = document.querySelector('.robot-wrap');
+  const hero = document.querySelector('.hero');
+  const wr = wrap.getBoundingClientRect();
+  const hr = hero.getBoundingClientRect();
+  const x = wr.left - hr.left + wr.width * (0.5 + (Math.random() - 0.5) * 1.1);
+  const y = wr.top - hr.top + wr.height * (0.15 + Math.random() * 0.55);
+  return {
+    x, y,
+    vx: (Math.random() - 0.5) * 0.6,
+    vy: -(0.6 + Math.random() * 1.6),
+    life: 1,
+    decay: 0.008 + Math.random() * 0.012,
+    size: 1 + Math.random() * 2.5
+  };
+}
+for(let i = 0; i < SPARK_COUNT; i++){
+  const s = spawnSpark();
+  s.y += Math.random() * 200; s.life = Math.random();
+  sparks.push(s);
+}
+
+function tick(){
+  ctx.clearRect(0, 0, W, H);
+  for(let i = 0; i < sparks.length; i++){
+    const s = sparks[i];
+    s.x += s.vx + Math.sin(s.y * 0.02) * 0.3;
+    s.y += s.vy;
+    s.life -= s.decay;
+    if(s.life <= 0 || s.y < -20){ sparks[i] = spawnSpark(); continue; }
+    const a = Math.max(0, s.life);
+    const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.size * 3);
+    grad.addColorStop(0, `rgba(255,200,100,${a})`);
+    grad.addColorStop(0.4, `rgba(255,107,61,${a * 0.7})`);
+    grad.addColorStop(1, 'rgba(255,46,99,0)');
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(s.x, s.y, s.size * 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  requestAnimationFrame(tick);
+}
+tick();
+
+/* ---- глаза следят за курсором ---- */
+document.addEventListener('mousemove', e => {
+  const wrap = document.querySelector('.robot-wrap').getBoundingClientRect();
+  const cx = wrap.left + wrap.width / 2, cy = wrap.top + wrap.height * 0.4;
+  const dx = Math.max(-1, Math.min(1, (e.clientX - cx) / 300));
+  const dy = Math.max(-1, Math.min(1, (e.clientY - cy) / 300));
+  document.querySelectorAll('.eye ellipse').forEach(el => {
+    el.setAttribute('transform', `translate(${dx * 5} ${dy * 4})`);
+  });
+});
+</script>
+</body>
+</html>
